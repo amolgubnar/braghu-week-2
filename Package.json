@@ -1,0 +1,10 @@
+{
+  "name": "braghu-week-2",
+  "version": "1.0.0",
+  "description": "Braghu Technology Week 2 - Node.js HTTP Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC"
+}
