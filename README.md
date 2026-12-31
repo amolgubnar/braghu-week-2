@@ -1,12 +1,17 @@
-# Braghu Week 2 - Day 8
+# Braghu Week 2 - Day 9
 
 ## About
 
-Created a basic HTTP server using Node.js to read and return student data.
+Created a basic REST API using Express.js.
+
+## Features
+
+- GET and POST requests
+- Student data handling
+- JSON responses
 
 ## Technologies
 
 - Node.js
-- HTTP Module
-- FS Module
-- Path Module
+- Express.js
+- Postman
