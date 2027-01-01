@@ -1,14 +1,17 @@
-# Braghu Week 2 - Day 9
+# Braghu Week 2 - Day 10
 
 ## About
 
-Created a basic REST API using Express.js.
+Created a Product Management REST API using Express.js.
 
 ## Features
 
-- GET and POST requests
-- Student data handling
-- JSON responses
+- Get all products
+- Get product by ID
+- Add new products
+- Update products
+- Delete products
+- Filter products by category
 
 ## Technologies
 
