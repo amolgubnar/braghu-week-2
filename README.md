@@ -1,20 +1,21 @@
-# Braghu Week 2 - Day 10
+# Braghu Week 2 - Day 11
 
 ## About
 
-Created a Product Management REST API using Express.js.
+Implemented middleware and body parsing in Express.js.
 
 ## Features
 
-- Get all products
-- Get product by ID
-- Add new products
-- Update products
-- Delete products
-- Filter products by category
+- JSON and URL-encoded body parsing
+- Custom request logger
+- Morgan logging
+- CORS configuration
+- Request body validation
 
 ## Technologies
 
 - Node.js
 - Express.js
+- Morgan
+- CORS
 - Postman

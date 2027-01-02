@@ -1,9 +1,19 @@
 const express = require("express");
+const morgan = require("morgan");
+const cors = require("cors");
 
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cors());
+app.use(morgan("dev"));
+
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.url}`);
+  next();
+});
 
 let products = [
   { id: 1, name: "Laptop", category: "Electronics", price: 50000 },
@@ -11,16 +21,19 @@ let products = [
   { id: 3, name: "Chair", category: "Furniture", price: 3000 },
 ];
 
+const isValidProduct = ({ name, category, price }) => {
+  return (
+    name &&
+    category &&
+    price !== undefined &&
+    price !== null &&
+    price !== "" &&
+    Number.isFinite(Number(price)) &&
+    Number(price) >= 0
+  );
+};
+
 app.get("/products", (req, res) => {
-  const category = req.query.category;
-
-  if (category) {
-    const result = products.filter(
-      (p) => p.category.toLowerCase() === category.toLowerCase(),
-    );
-    return res.json(result);
-  }
-
   res.json(products);
 });
 
@@ -35,17 +48,17 @@ app.get("/products/:id", (req, res) => {
 });
 
 app.post("/products", (req, res) => {
-  const { name, category, price } = req.body;
+  if (!isValidProduct(req.body)) {
+    return res.status(400).json({ message: "Invalid product data" });
+  }
 
   const newProduct = {
-    id: products.length > 0 ? Math.max(...products.map((p) => p.id)) + 1 : 1,
-    name,
-    category,
-    price,
+    id: products.length ? Math.max(...products.map((p) => p.id)) + 1 : 1,
+    ...req.body,
+    price: Number(req.body.price),
   };
 
   products.push(newProduct);
-
   res.status(201).json(newProduct);
 });
 
@@ -56,24 +69,22 @@ app.put("/products/:id", (req, res) => {
     return res.status(404).json({ message: "Product not found" });
   }
 
-  product.name = req.body.name;
-  product.category = req.body.category;
-  product.price = req.body.price;
+  if (!isValidProduct(req.body)) {
+    return res.status(400).json({ message: "Invalid product data" });
+  }
 
+  Object.assign(product, req.body, { price: Number(req.body.price) });
   res.json(product);
 });
 
 app.delete("/products/:id", (req, res) => {
-  const id = Number(req.params.id);
-
-  const index = products.findIndex((p) => p.id === id);
+  const index = products.findIndex((p) => p.id === Number(req.params.id));
 
   if (index === -1) {
     return res.status(404).json({ message: "Product not found" });
   }
 
   products.splice(index, 1);
-
   res.json({ message: "Product deleted successfully" });
 });
 
